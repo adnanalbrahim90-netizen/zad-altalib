@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-snow text-indigo-950 antialiased dark:bg-ink-900 dark:text-slate-100;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-soft dark:border-white/10 dark:bg-ink-800;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-emerald-500 text-white hover:bg-emerald-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500;
+  }
+  .btn-ghost {
+    @apply btn border border-slate-200 bg-white text-indigo-950 hover:bg-slate-50 dark:border-white/10 dark:bg-ink-700 dark:text-slate-100 dark:hover:bg-ink-600;
+  }
+  .btn-indigo {
+    @apply btn bg-indigo-950 text-white hover:bg-indigo-900 dark:bg-indigo-500 dark:hover:bg-indigo-400;
+  }
+  .select {
+    @apply min-h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white bg-no-repeat px-3 pe-9 text-sm font-semibold text-indigo-950 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-50 dark:border-white/10 dark:bg-ink-700 dark:text-slate-100;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: left 0.75rem center;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+    background: white !important;
+    color: #1e1b4b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
